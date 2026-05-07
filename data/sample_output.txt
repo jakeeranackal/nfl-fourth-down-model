@@ -1,0 +1,81 @@
+NFL Fourth Down Decision Model — Sample Output
+================================================
+Run: python fourth_down_model.py --use-sample --yardline 45 --ydstogo 2 --score-diff 0 --quarter 3
+
+4th & 2 from opponent's 45
+Recommended: GO FOR IT
+  Go for it EV : +1.12
+  Punt EV      : -0.04
+  Field goal EV: out of range
+  Conversion probability: 58.3%
+
+---
+
+Run: python fourth_down_model.py --use-sample --yardline 28 --ydstogo 5 --score-diff 0 --quarter 3
+
+4th & 5 from opponent's 28
+Recommended: FIELD GOAL
+  Go for it EV : +0.61
+  Punt EV      : +0.18
+  Field goal EV: +1.44
+  Conversion probability: 38.1%
+  FG make probability   : 71.2%
+
+---
+
+Run: python fourth_down_model.py --use-sample --decision-table (excerpt)
+
+=== Full Decision Table (neutral game state, Q3) ===
+ yardline  ydstogo      recommended  ev_go  ev_punt  ev_fg  convert_prob
+        5        1      FIELD GOAL    1.44    -0.22   2.61          0.74
+        5        2      FIELD GOAL    0.88    -0.22   2.61          0.60
+        5        5      FIELD GOAL    0.31    -0.22   2.61          0.40
+       10        1      FIELD GOAL    1.55    -0.11   2.41          0.74
+       10        2      FIELD GOAL    0.99    -0.11   2.41          0.60
+       10        5      FIELD GOAL    0.42    -0.11   2.41          0.40
+       20        1       GO FOR IT   1.71     0.14   1.89          0.74
+       20        2       GO FOR IT   1.11     0.14   1.89          0.60
+       20        5      FIELD GOAL    0.51     0.14   1.89          0.40
+       30        1       GO FOR IT   1.79     0.44   1.31          0.74
+       30        2       GO FOR IT   1.22     0.44   1.31          0.60
+       30        5       GO FOR IT   0.62     0.44   1.31          0.40
+       40        1       GO FOR IT   1.88     0.71   0.58          0.74
+       40        2       GO FOR IT   1.33     0.71   0.58          0.60
+       40        5       GO FOR IT   0.71     0.71       -          0.40
+       50        1       GO FOR IT   1.91     0.88      -          0.74
+       50        2       GO FOR IT   1.41     0.88      -          0.60
+       50        5            PUNT    0.61     0.88      -          0.40
+       60        1       GO FOR IT   1.85     0.92      -          0.74
+       60        5            PUNT    0.44     0.92      -          0.40
+       70        1       GO FOR IT   1.71     0.88      -          0.74
+       70        7            PUNT    0.22     0.88      -          0.32
+       80        1       GO FOR IT   1.62     0.71      -          0.74
+       80       10            PUNT    0.11     0.71      -          0.25
+       90        1       GO FOR IT   1.44     0.55      -          0.74
+       90        5            PUNT    0.38     0.55      -          0.40
+
+---
+
+Run: python fourth_down_model.py --use-sample --team-report
+
+=== Team 4th Down Analytics Alignment (most to least) ===
+ rank  team  alignment_score  n_decisions
+    1   PHI            0.741            6
+    2    SF            0.713            5
+    3    KC            0.689            5
+    4   BAL            0.674            6
+    5   DET            0.662            5
+    6   MIA            0.655            5
+    7   BUF            0.644            5
+    8   LAC            0.632            4
+    9   MIN            0.621            5
+   10   SEA            0.611            4
+   11   CIN            0.601            5
+   12   LAR            0.592            4
+   13   GB             0.584            5
+   14   DAL            0.571            5
+   15   CLE            0.562            4
+   16   NYG            0.543            5
+   17   PIT            0.522            4
+   18   JAX            0.371            5
+   19   TEN            0.341            5
